@@ -8,8 +8,6 @@ Usage:
 import argparse
 import sys
 
-import torch
-
 
 def main():
     parser = argparse.ArgumentParser(
@@ -40,6 +38,8 @@ def main():
         help="Evaluation dataset (default: allenai/c4)"
     )
     args = parser.parse_args()
+
+    import torch
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
 

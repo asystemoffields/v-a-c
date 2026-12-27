@@ -43,8 +43,11 @@ Repository = "https://github.com/asystemoffields/v-a-c"
 Issues = "https://github.com/asystemoffields/v-a-c/issues"
 
 [project.scripts]
-vac-compress = "scripts.compress_model:main"
-vac-eval = "scripts.eval_model:main"
+vac-compress = "vac_cli.compress_model:main"
+vac-eval = "vac_cli.eval_model:main"
 
-[tool.setuptools.packages.find]
-include = ["vac*"]
+[tool.setuptools]
+# Keep python -m scripts.* working from the checkout without installing a
+# generic top-level "scripts" package into every consumer's environment.
+packages = ["vac", "vac_cli"]
+package-dir = {vac_cli = "scripts"}
