@@ -10,8 +10,6 @@ import json
 import sys
 from pathlib import Path
 
-import torch
-
 
 def main():
     parser = argparse.ArgumentParser(
@@ -56,6 +54,8 @@ def main():
         help="Model dtype (default: bfloat16)"
     )
     args = parser.parse_args()
+
+    import torch
 
     device = args.device or ("cuda" if torch.cuda.is_available() else "cpu")
     dtype_map = {"bfloat16": torch.bfloat16, "float16": torch.float16, "float32": torch.float32}

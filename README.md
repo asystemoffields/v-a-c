@@ -34,6 +34,9 @@ cd v-a-c
 pip install -e .
 ```
 
+Both installs provide `vac-compress` and `vac-eval`. Run either command with
+`--help` to inspect its arguments without downloading a model.
+
 ## Quick Start
 
 ```python
@@ -100,7 +103,7 @@ VAC provides both smaller storage AND faster inference. Quantization-only method
 
 ## Limitations
 
-- **No GGUF support.** VAC models cannot currently be run in llama.cpp, Ollama, or LM Studio. The factorized layer format (two smaller matrices per layer) is not supported by these inference engines. A [plan exists](docs/llama_cpp.md) for integration via llama.cpp's LoRA mechanism, but it requires ecosystem work.
+- **No GGUF support.** VAC models cannot currently be run in llama.cpp, Ollama, or LM Studio. The factorized layer format (two smaller matrices per layer) is not supported by these inference engines.
 - **Requires `trust_remote_code=True`** for loading via HuggingFace Transformers.
 - **Loading requires ~16 GB system RAM** (the model loads to CPU first, then moves to GPU). GPU VRAM requirement is only 8.9 GB (bf16) or ~4.5 GB (INT8).
 - **Not lossless.** There is a ~6 PPL gap from the teacher model. For most interactive use this is imperceptible, but on precise benchmarks (math, code) there may be measurable differences.
